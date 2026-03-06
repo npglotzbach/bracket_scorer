@@ -8,11 +8,15 @@ int main() {
     char file_path[64] = "data/brackets/";
     char file_name[50];
     FILE *brackets;
+    uint64_t real_bracket;
     uint8_t buffer[8];
     uint64_t scores[193] = { 0 };
 
     printf("Bracket file to score: data/brackets/");
-    scanf(" %s", file_name);
+    scanf("%s", file_name);
+
+    printf("Real bracket: ");
+    scanf("%zu", &real_bracket);
 
     strcat(file_path, file_name);
 
@@ -24,7 +28,7 @@ int main() {
     }
 
     while (fread(buffer, 8, 1, brackets) > 0) {
-        scores[get_bracket_score(get_bracket_from_buffer(buffer))] += 1;
+        scores[get_bracket_score(get_bracket_from_buffer(buffer), real_bracket)] += 1;
     }
 
     fclose(brackets);
