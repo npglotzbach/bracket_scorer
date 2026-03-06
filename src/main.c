@@ -1,14 +1,15 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdint.h>
+#include "scorer.h"
 #include "utils.h"
-//#include "scorer.h"
 
 int main() {
     char file_path[64] = "data/brackets/";
     char file_name[50];
     FILE *brackets;
     uint8_t buffer[8];
+    uint64_t scores[193] = { 0 };
 
     printf("Bracket file to score: data/brackets/");
     scanf(" %s", file_name);
@@ -22,20 +23,15 @@ int main() {
         return 1;
     }
 
-    /*int count = 0;
-
     while (fread(buffer, 8, 1, brackets) > 0) {
-        count++;
-    }*/
-
-    fread(buffer, 8, 1, brackets);
-
-    uint64_t bracket = get_bracket_from_buffer(buffer);
-    printf("%zu", bracket);
+        scores[get_bracket_score(get_bracket_from_buffer(buffer))] += 1;
+    }
 
     fclose(brackets);
 
-    //printf("%d read\n", count);
+    for (int i = 0; i < 193; i++) {
+        printf("%d points: %zu brackets\n", i * 10, scores[i]);
+    }
 
     return 0;
 }
