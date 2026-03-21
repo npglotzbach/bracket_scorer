@@ -1,4 +1,4 @@
-CFLAGS = -Wall -I include/
+CFLAGS = -Wall -I include/ -O2
 
 all: bin/bracket_scorer
 
