@@ -4,7 +4,7 @@ Parse March Madness brackets represented by 64 bits from a binary file and score
 
 ## How to use
 
-Binary file of encoded bracket data must be placed in data/brackets/ within the project directory. The program will prompt for the bracket file name and a 64 bit unsigned integer representing the bracket to score against.
+Binary file of encoded bracket data must be placed in data/brackets/ within the project directory. The program will prompt for the bracket file name, a 64 bit unsigned integer representing the bracket to score against, and the number of rounds to be scored (useful for tracking performance while a tournament is ongoing).
 
 ### Encoded bracket specification
 
